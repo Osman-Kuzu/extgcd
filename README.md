@@ -1,32 +1,34 @@
 # extgcd
 
-gcd alone hides the coefficients. extgcd returns g, x, y with a*x + b*y = g.
+Extended Euclidean algorithm. Returns `g, x, y` such that `a*x + b*y = g` and `g = gcd(a, b)`.
 
-Field: Mathematics.
+```python
+import extgcd
 
-## Run
-
+extgcd.extgcd(30, 12)  # (6, 1, -2)   because 30*1 + 12*(-2) = 6
+extgcd.extgcd(7, 3)    # g == 1, and 7*x + 3*y == 1
 ```
-python extgcd.py
-```
 
-## Output from this machine
+`python extgcd.py` prints:
 
 ```
 (6, 1, -2)
 ```
 
-## Test
+## What it does
+
+Recursive Euclid. The base case `b == 0` returns `(|a|, sign(a), 0)`, so the gcd is never negative. Each step swaps the coefficients the usual way: if `(b, a % b)` gave `(g, x, y)`, then `(a, b)` gets `(g, y, x - (a // b) * y)`.
+
+## Run the tests
 
 ```
 python -m unittest test_extgcd.py
 ```
 
-Those tests passed before this commit.
+Both tests check Bézout's identity, not just the gcd.
 
 ## Limits
 
-- Standard library only.
-- No model weights and no network calls.
-- Later items in ROADMAP.md are not implemented.
+No modular inverse helper. If `g == 1` you already have the inverse of `a` mod `b` in `x`, but the function does not wrap it. Negative inputs fall out of the recursion. They are not covered by extra cases yet. Standard library only.
 
+MIT.
