@@ -32,3 +32,24 @@ Both tests check Bézout's identity, not just the gcd.
 No modular inverse helper. If `g == 1` you already have the inverse of `a` mod `b` in `x`, but the function does not wrap it. Negative inputs fall out of the recursion. They are not covered by extra cases yet. Standard library only.
 
 MIT.
+## Arguments
+
+```
+python extgcd.py 30 12
+```
+
+```
+(6, 1, -2)
+```
+
+No arguments still prints the example above.
+
+`modinv(a, m)` returns `x` with `(a * x) % m == 1` when `gcd(a, m)` is 1, and raises otherwise.
+
+```
+python -c "import extgcd; print(extgcd.modinv(3, 7))"
+```
+
+```
+5
+```

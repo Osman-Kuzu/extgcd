@@ -8,7 +8,7 @@ Prepared before the code. v1 boxes are checked only after the tests pass.
 - [x] `python -m unittest test_extgcd.py` passes
 
 ## Later
-- [ ] Modular inverse when g is 1
+- [x] Modular inverse when g is 1
 - [ ] Support for negative inputs documented with more cases
 
 ## Not in this repository

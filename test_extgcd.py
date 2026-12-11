@@ -13,5 +13,9 @@ class T(unittest.TestCase):
         self.assertEqual(7 * x + 3 * y, 1)
 
 
+    def test_modinv(self):
+        self.assertEqual(m.modinv(3, 7), 5)
+        self.assertEqual((3 * m.modinv(3, 7)) % 7, 1)
+
 if __name__ == "__main__":
     unittest.main()
